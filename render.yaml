@@ -9,8 +9,6 @@ services:
     healthCheckPath: /
     autoDeploy: true
     envVars:
-      - key: SERVICE_PORT
-        value: $PORT
       - key: LISTEN_ADDRESS
         value: 0.0.0.0
       - key: DATA_SAVE_MODE
