@@ -38,6 +38,11 @@ app.use(verifyRouter)
 app.use('/api', accountsRouter)
 app.use('/api', settingsRouter)
 
+// Public health check endpoint (no auth needed - for cron/uptime monitors)
+app.get('/healthz', (req, res) => {
+  res.json({ status: 'ok', timestamp: Date.now() })
+})
+
 app.use(express.static(path.join(__dirname, '../public/dist')))
 
 app.get('*', (req, res) => {
